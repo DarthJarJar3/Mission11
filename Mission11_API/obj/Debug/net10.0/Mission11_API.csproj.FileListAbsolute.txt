@@ -59,3 +59,4 @@ C:\Users\caleb\IS_413\Mission11\Mission11_API\obj\Debug\net10.0\refint\Mission11
 C:\Users\caleb\IS_413\Mission11\Mission11_API\obj\Debug\net10.0\Mission11_API.pdb
 C:\Users\caleb\IS_413\Mission11\Mission11_API\obj\Debug\net10.0\Mission11_API.genruntimeconfig.cache
 C:\Users\caleb\IS_413\Mission11\Mission11_API\obj\Debug\net10.0\ref\Mission11_API.dll
+C:\Users\caleb\IS_413\Mission11\Mission11_API\obj\Debug\net10.0\Mission11_API.sourcelink.json

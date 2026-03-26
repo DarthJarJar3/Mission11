@@ -47,7 +47,32 @@ static string GetDbPath()
     throw new FileNotFoundException("Could not find Bookstore.sqlite.", candidates[^1]);
 }
 
-app.MapGet("/api/books", (int? page, int? pageSize, string? sortDir) =>
+app.MapGet("/api/books/categories", () =>
+{
+    var dbPath = GetDbPath();
+    var connectionString = $"Data Source={dbPath}";
+
+    using var connection = new SqliteConnection(connectionString);
+    connection.Open();
+
+    var categories = new List<string>();
+    var sql = @"
+        SELECT DISTINCT Category
+        FROM Books
+        ORDER BY Category ASC;";
+    using var cmd = new SqliteCommand(sql, connection);
+    using var reader = cmd.ExecuteReader();
+    while (reader.Read())
+    {
+        var c = reader["Category"].ToString();
+        if (!string.IsNullOrWhiteSpace(c))
+            categories.Add(c);
+    }
+
+    return Results.Ok(categories);
+});
+
+app.MapGet("/api/books", (int? page, int? pageSize, string? sortDir, string? category) =>
 {
     var p = page.GetValueOrDefault(1);
     var ps = pageSize.GetValueOrDefault(5);
@@ -68,12 +93,31 @@ app.MapGet("/api/books", (int? page, int? pageSize, string? sortDir) =>
     using var connection = new SqliteConnection(connectionString);
     connection.Open();
 
-    var totalCmd = new SqliteCommand("SELECT COUNT(*) FROM Books;", connection);
+    var hasCategoryFilter = !string.IsNullOrWhiteSpace(category);
+    var normalizedCategory = (category ?? string.Empty).Trim();
+
+    var totalSql = hasCategoryFilter
+        ? "SELECT COUNT(*) FROM Books WHERE Category = @category;"
+        : "SELECT COUNT(*) FROM Books;";
+    using var totalCmd = new SqliteCommand(totalSql, connection);
+    if (hasCategoryFilter)
+    {
+        totalCmd.Parameters.AddWithValue("@category", normalizedCategory);
+    }
     var totalCountObj = totalCmd.ExecuteScalar();
     var totalCount = Convert.ToInt32(totalCountObj);
 
     var books = new List<Book>();
-    var sql = $@"
+    var sql = hasCategoryFilter
+        ? $@"
+        SELECT
+            BookID, Title, Author, Publisher, ISBN,
+            Classification, Category, PageCount, Price
+        FROM Books
+        WHERE Category = @category
+        ORDER BY Title {order}
+        LIMIT @limit OFFSET @offset;"
+        : $@"
         SELECT
             BookID, Title, Author, Publisher, ISBN,
             Classification, Category, PageCount, Price
@@ -82,6 +126,10 @@ app.MapGet("/api/books", (int? page, int? pageSize, string? sortDir) =>
         LIMIT @limit OFFSET @offset;";
 
     using var cmd = new SqliteCommand(sql, connection);
+    if (hasCategoryFilter)
+    {
+        cmd.Parameters.AddWithValue("@category", normalizedCategory);
+    }
     cmd.Parameters.AddWithValue("@limit", ps);
     cmd.Parameters.AddWithValue("@offset", offset);
 
