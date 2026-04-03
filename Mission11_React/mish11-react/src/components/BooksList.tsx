@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { apiUrl } from '../apiConfig';
 import { Book, CartItem } from '../types';
 
 type PagedBooksResponse = {
@@ -68,7 +69,7 @@ export default function BooksList() {
   useEffect(() => {
     async function loadCategories() {
       try {
-        const res = await fetch('http://localhost:5021/api/books/categories');
+        const res = await fetch(apiUrl('/api/books/categories'));
         if (!res.ok) return;
         const data = await res.json();
         if (Array.isArray(data)) {
@@ -91,7 +92,7 @@ export default function BooksList() {
       try {
         const categoryParam =
           category === 'All' ? '' : `&category=${encodeURIComponent(category)}`;
-        const url = `http://localhost:5021/api/books?page=${page}&pageSize=${pageSize}&sortDir=${sortDir}${categoryParam}`;
+        const url = `${apiUrl('/api/books')}?page=${page}&pageSize=${pageSize}&sortDir=${sortDir}${categoryParam}`;
         const res = await fetch(url, { signal: controller.signal });
         if (!res.ok) {
           throw new Error(`Request failed (${res.status})`);

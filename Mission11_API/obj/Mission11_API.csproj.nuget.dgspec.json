@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\caleb\\IS_413\\Mission11\\Mission11_API\\Mission11_API.csproj": {}
+    "c:\\Users\\caleb\\IS_413\\Mission11\\Mission11_API\\Mission11_API.csproj": {}
   },
   "projects": {
-    "C:\\Users\\caleb\\IS_413\\Mission11\\Mission11_API\\Mission11_API.csproj": {
+    "c:\\Users\\caleb\\IS_413\\Mission11\\Mission11_API\\Mission11_API.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\caleb\\IS_413\\Mission11\\Mission11_API\\Mission11_API.csproj",
+        "projectUniqueName": "c:\\Users\\caleb\\IS_413\\Mission11\\Mission11_API\\Mission11_API.csproj",
         "projectName": "Mission11_API",
-        "projectPath": "C:\\Users\\caleb\\IS_413\\Mission11\\Mission11_API\\Mission11_API.csproj",
+        "projectPath": "c:\\Users\\caleb\\IS_413\\Mission11\\Mission11_API\\Mission11_API.csproj",
         "packagesPath": "C:\\Users\\caleb\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\caleb\\IS_413\\Mission11\\Mission11_API\\obj\\",
+        "outputPath": "c:\\Users\\caleb\\IS_413\\Mission11\\Mission11_API\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
